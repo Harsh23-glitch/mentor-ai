@@ -3,8 +3,9 @@ import axios from 'axios'
 import './App.css'
 
 const API_URL =
-  import.meta.env.VITE_API_URL ||
-  'http://localhost:8080'
+  import.meta.env.DEV
+    ? 'http://localhost:8080'
+    : 'https://mentor-ai-production-314e.up.railway.app'
 
 type Page = 'dashboard' | 'mentor' | 'learning' | 'profile' | 'interview' | 'dsa' | 'team' | 'community' | 'progress'
 
