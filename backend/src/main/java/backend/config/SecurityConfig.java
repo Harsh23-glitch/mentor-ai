@@ -60,7 +60,8 @@ public class SecurityConfig {
                         .hasRole("STUDENT")
 
                         // Everything else
-                        .requestMatchers("/", "/health", "/api/health").permitAll()        
+]                        .requestMatchers("/api/health").permitAll()
+.requestMatchers("/", "/health").permitAll()        
                         .anyRequest()
                         .authenticated()
                 )
