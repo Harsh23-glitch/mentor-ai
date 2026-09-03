@@ -43,28 +43,27 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
-                        // Allow browser preflight requests
-                        .requestMatchers(HttpMethod.OPTIONS, "/**")
-                        .permitAll()
+        .requestMatchers(HttpMethod.OPTIONS, "/**")
+        .permitAll()
 
-                        // Authentication endpoints
-                        .requestMatchers("/api/auth/**")
-                        .permitAll()
+        .requestMatchers("/api/auth/**")
+        .permitAll()
 
-                        // Student endpoints
-                        .requestMatchers("/api/student/**")
-                        .hasRole("STUDENT")
+        .requestMatchers("/api/health")
+        .permitAll()
 
-                        // Test protected endpoint
-                        .requestMatchers("/api/test/protected")
-                        .hasRole("STUDENT")
+        .requestMatchers("/api/student/**")
+        .hasRole("STUDENT")
 
-                        // Everything else
-]                        .requestMatchers("/api/health").permitAll()
-.requestMatchers("/", "/health").permitAll()        
-                        .anyRequest()
-                        .authenticated()
-                )
+        .requestMatchers("/api/test/protected")
+        .hasRole("STUDENT")
+
+        .requestMatchers("/", "/health")
+        .permitAll()
+
+        .anyRequest()
+        .authenticated()
+)
 
                 .addFilterBefore(
                         jwtAuthenticationFilter,
