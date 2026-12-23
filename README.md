@@ -1,159 +1,52 @@
-# MentorAI
+# Mentor AI (CodeVeda)
 
-> **The AI That Learns How You Learn**
+A learning app for students who want to ask technical questions and practise problem solving. The current client connects to a Spring Boot backend for sign-in, student profiles and mentor chat.
 
----
+[Explore the client](frontend/src/App.tsx) · [Backend source](backend/src) · [Frontend dependencies](frontend/package.json) · [Backend dependencies](backend/pom.xml)
 
-## 🚀 Overview
+## What works in the client
 
-MentorAI is an adaptive AI learning platform that personalizes **how it teaches**, not just **what it teaches**.
+| User action | Request | Client behaviour |
+| --- | --- | --- |
+| Sign in | `POST /api/auth/login` | Reads the returned token for authenticated requests. |
+| Return to the app | `GET /api/student/profile` | Loads the learner's profile when a token is available. |
+| Ask the mentor | `POST /api/student/chat` | Sends a question through the backend and displays the response. |
 
-Unlike traditional AI assistants that provide generic responses, MentorAI continuously builds a **Learning Twin**—a dynamic model of each learner's knowledge, confidence, misconceptions, and preferred learning style.
+The frontend uses React, TypeScript, Vite and Axios. The Java 21 backend includes Spring Web, Security, JPA, PostgreSQL, JWT and the Google Gen AI SDK.
 
-Every explanation, quiz, revision plan, and learning roadmap is generated based on that evolving profile.
+## Run the frontend locally
 
----
+With Node.js and npm installed, run the following from the repository root.
 
-## 💡 The Problem
-
-Students learn using multiple disconnected resources:
-
-- 📚 PDFs
-- 🎥 YouTube
-- 📖 Documentation
-- 🤖 ChatGPT
-- 💻 Coding Platforms
-- 📝 Personal Notes
-
-Today's AI assistants answer questions, but they don't understand **how each student learns**.
-
----
-
-## 🎯 Vision
-
-> **Every student learns differently. Every explanation should too.**
-
-MentorAI aims to become an AI mentor that continuously adapts its teaching strategy based on each student's learning behaviour.
-
-The goal is **not** to maximize answers.
-
-The goal is **to maximize understanding.**
-
----
-
-## ⭐ Core Innovation — Learning Twin
-
-The Learning Twin is MentorAI's core intelligence.
-
-Instead of storing only user information, it continuously models:
-
-- Knowledge Level
-- Confidence
-- Weak Topics
-- Strong Topics
-- Learning Style
-- Quiz Performance
-- Learning Speed
-- Common Misconceptions
-- Learning History
-- Study Goals
-
-Before answering a question, MentorAI first asks:
-
-> **"What's the best way to teach this student?"**
-
----
-
-## 🏗 Current Status
-
-🚧 Planning & Architecture Phase
-
-Current Sprint:
-
-- ✅ Product Vision
-- ✅ Product Requirements
-- 🔄 System Architecture
-- ⏳ Learning Twin Design
-- ⏳ LangGraph Workflow
-
----
-
-## 🛠 Tech Stack
-
-### Frontend
-
-- React
-- TypeScript
-- Tailwind CSS
-
-### Backend
-
-- Java 21
-- Spring Boot
-- Spring Security
-- PostgreSQL
-
-### AI Service
-
-- Python
-- FastAPI
-- LangChain
-- LangGraph
-- LangSmith
-
-### Vector Database
-
-- FAISS (Development)
-- Qdrant (Production)
-
-### Deployment
-
-- Docker
-- GitHub Actions
-- AWS (Future)
-
----
-
-## 📂 Project Structure
-
-```text
-mentor-ai/
-│
-├── frontend/
-├── backend/
-├── ai-service/
-├── docs/
-├── architecture/
-├── database/
-├── prompts/
-├── datasets/
-└── docker/
+```sh
+cd frontend
+npm ci
+npm run dev
 ```
 
----
+Open the local URL printed by Vite. Development requests go to `http://localhost:8080`. Sign-in, profile loading and chat require a running backend. The production API address is set in [App.tsx](frontend/src/App.tsx).
 
-## 📅 Roadmap
+To check the client from the same directory, run `npm run lint` and `npm run build`. The build runs TypeScript checks before bundling with Vite.
 
-- Authentication
-- Learning Twin
-- RAG Pipeline
-- Adaptive Teaching Engine
-- Quiz Generator
-- Progress Analytics
-- Interview Mentor
-- AI Study Planner
-- PDF Revision Generator
+## Adaptive tutoring roadmap
 
----
+Suppose a learner repeatedly skips the last element in a binary search. A tutor could walk through a two-element array, ask the learner to predict the next bounds and then offer a similar exercise with a different target.
 
-## 🤝 Contributing
+The proposed **Learning Twin** would track topic knowledge, confidence, quiz scores, recurring mistakes and study goals. The aim is to choose a useful next exercise and test whether the learner can solve it independently.
 
-This project is currently under active development.
+| Planned component | Purpose |
+| --- | --- |
+| Learner profile and quiz history | Track progress by topic and identify recurring mistakes. |
+| Python, FastAPI, LangChain and LangGraph | Coordinate explanation, practice and revision steps. |
+| Retrieval with FAISS or Qdrant | Ground answers in study materials such as notes and PDFs. |
+| Revision planner and interview practice | Revisit weak topics and test transfer to new questions. |
 
-Contributions, discussions, and ideas are welcome in future releases.
+These adaptive features are design goals. The request table above describes the current client integration.
 
----
+## Contributing
 
-## 📜 License
+For a UI change, include the relevant screen, steps to reproduce the behaviour and the result of the frontend checks. Use fictional learner data in examples.
+
+## License
 
 MIT License
