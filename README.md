@@ -1,64 +1,37 @@
-# Mentor AI (CodeVeda)
+# Mentor AI · CodeVeda
 
-A learning app for students who want to ask technical questions and practise problem solving. The current client connects to a Spring Boot backend for sign-in, student profiles and mentor chat.
+A browser-based interview study app for software and applied ML candidates. Try the practice session, work through 30 coding problems, or search six study guides and your own PDF. No account or remote model key is required.
 
-[Explore the client](frontend/src/App.tsx) · [Backend source](backend/src) · [Frontend dependencies](frontend/package.json) · [Backend dependencies](backend/pom.xml)
+## How to try it
 
-## Try a six-question interview session
+1. Choose **Start practice**. Submit each answer with a confidence level. After one question per topic, confident mistakes receive the highest review priority. The six-question session ends with a topic breakdown and explanations.
+2. In **Ask your mentor**, try “SQL joins”. Choose **Add PDF** to switch the source to your own document. The app accepts unlocked PDFs with selectable text up to 5 MB and 40 pages. Remove the PDF to return to the built-in library.
+3. Filter **Problems** by topic or difficulty. Reveal a hint, open the original problem on LeetCode and mark completed problems.
 
-<img src="docs/interview-practice.webp" alt="Binary search question with answer choices and confidence buttons" width="300" />
+## Engineering notes
 
-Run the frontend and choose **Try interview practice without signing in**. Signed-in learners can also open **Interview Prep**. This exercise runs in the browser without a backend, API key or LLM.
+- [React interface](frontend/src/Studio.tsx) and [practice selection](frontend/src/practice.ts). Progress is local to this browser and origin. A shared browser shares progress. Clearing site data removes it.
+- [LangGraph workflow](frontend/src/tutor.ts) retrieves up to three keyword-ranked passages. With no matches it stops. With a compatible, already installed browser LanguageModel it requests a short explanation and follow-up question. Generated output can be wrong. Source passages are shown for verification. Without a model the app shows excerpts only.
+- [PDF extraction](frontend/src/notes.ts) runs locally with PDF.js. No OCR, file uploads, remote inference, cloud sync or server-side accounts in this build. PDF text stays in memory until removed or reloaded.
+- The separate [Spring Boot project](backend) and [account client](frontend/src/App.tsx) remain available for local development at /?account with the API on localhost:8080. The public build excludes that client and requires no database.
 
-1. Answer one question each on binary search, SQL and model evaluation. Select an answer and submit it as **Confident** or **Unsure**.
-2. Read the explanation. The remaining three questions use new examples, prioritizing confident mistakes, other misses and then uncertain correct answers. Each topic has three questions.
-3. Open the revision plan to review missed and uncertain answers by topic. Progress stays in browser storage under separate guest and learner keys. Reset clears the current practice session.
+## Run locally
 
-The [selection rules](frontend/src/practice.ts) are deterministic. The score describes this session only. [Tests](frontend/tests/practice.test.mjs) cover all 4,096 correctness and confidence paths, saved state validation and topic selection.
-
-## What works in the client
-
-| User action | Request | Client behaviour |
-| --- | --- | --- |
-| Sign in | `POST /api/auth/login` | Reads the returned token for authenticated requests. |
-| Return to the app | `GET /api/student/profile` | Loads the learner's profile when a token is available. |
-| Ask the mentor | `POST /api/student/chat` | Sends a question through the backend and displays the response. |
-
-The frontend uses React, TypeScript, Vite and Axios. The Java 21 backend includes Spring Web, Security, JPA, PostgreSQL, JWT and the Google Gen AI SDK.
-
-## Run the frontend locally
-
-With Node.js 24 and npm installed, run the following from the repository root.
+Use Node.js 24 and run these commands from the repository root.
 
 ```sh
 cd frontend
-npm ci
-node --test tests/*.test.mjs
-npm run dev
+npm ci --ignore-scripts
+npm test
+npm run build
+npm run preview
 ```
 
-Open the local URL printed by Vite. Development requests go to `http://localhost:8080`. Sign-in, profile loading and chat require a running backend. The production API address is set in [App.tsx](frontend/src/App.tsx).
+For live editing use npm run dev. The tests exercise all 4,096 answer/confidence paths, invalid saved state, retrieval and the no-model fallback.
 
-To check the client from the same directory, run `npm run lint` and `npm run build`. The build runs TypeScript checks before bundling with Vite.
+## Render deployment
 
-## Adaptive tutoring roadmap
-
-Suppose a learner repeatedly skips the last element in a binary search. A tutor could walk through a two-element array, ask the learner to predict the next bounds and then offer a similar exercise with a different target.
-
-The proposed **Learning Twin** would track topic knowledge, confidence, quiz scores, recurring mistakes and study goals. The aim is to choose a useful next exercise and test whether the learner can solve it independently.
-
-| Planned component | Purpose |
-| --- | --- |
-| Learner profile and quiz history | Track progress by topic and identify recurring mistakes. |
-| Python, FastAPI, LangChain and LangGraph | Coordinate explanation, practice and revision steps. |
-| Retrieval with FAISS or Qdrant | Ground answers in study materials such as notes and PDFs. |
-| Revision planner and interview practice | Revisit weak topics and test transfer to new questions. |
-
-The current practice panel uses a fixed question bank and local rules. Cross-session personalization, document retrieval and generated exercises remain planned.
-
-## Contributing
-
-For a UI change, include the relevant screen, steps to reproduce the behaviour and the result of the frontend checks. Use fictional learner data in examples.
+Static site from main, root directory frontend, Node 24. Build with npm ci --ignore-scripts && npm test && npm run build and publish dist. Do not put credentials in Vite variables. Verify that the homepage opens without login, practice resumes after reload, and a text PDF returns a page citation. No other hosting service is required.
 
 ## License
 
