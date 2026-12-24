@@ -2,6 +2,8 @@
 
 A browser-based interview study app for software and applied ML candidates. Try the practice session, work through 30 coding problems, or search six study guides and your own PDF. No account or remote model key is required.
 
+[Open the live demo on Render](https://mentor-ai-codeveda-hmp.onrender.com) · No sign-in required
+
 ## How to try it
 
 1. Choose **Start practice**. Submit each answer with a confidence level. After one question per topic, confident mistakes receive the highest review priority. The six-question session ends with a topic breakdown and explanations.
