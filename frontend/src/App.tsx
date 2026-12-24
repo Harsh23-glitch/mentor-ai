@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import './App.css'
+import Practice from './PracticePanel'
 
 const API_URL =
   import.meta.env.DEV
@@ -352,6 +353,7 @@ const dailyReadings = [
 ]
 
 function App() {
+  const [demo, setDemo] = useState(false)
   const [token, setToken] = useState<string | null>(
     localStorage.getItem('token')
   )
@@ -655,6 +657,12 @@ function App() {
   /*
    * LOGIN
    */
+  if (!token && demo) {
+    return <main className="cv-demo">
+      <button onClick={() => setDemo(false)}>← Back to sign in</button>
+      <Practice owner="guest" />
+    </main>
+  }
   if (!token) {
     return (
       <div className="login-page">
@@ -708,6 +716,7 @@ function App() {
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
+          <button className="cv-try" onClick={() => setDemo(true)}>Try interview practice without signing in →</button>
         </div>
       </div>
     )
@@ -911,6 +920,7 @@ function App() {
   const renderInterview = () => (
     <section className="page-section feature-page"><div className="page-title"><p className="eyebrow">INTERVIEW PREP</p><h1>🎯 Your interview training room</h1><p>Practice questions, follow a time-boxed plan and use MentorAI for feedback.</p></div>
       <div className="interview-banner"><div><span className="small-label">TARGET</span><h2>{targetRole}</h2><p>{daysLeft === null ? 'No interview date yet.' : `${daysLeft} days remaining`} · {dailyMinutes} minutes/day</p></div><button className="primary-button" onClick={() => goTo('mentor')}>🤖 Start AI Mock Interview</button></div>
+      {profile && <Practice key={profile.userId} owner={String(profile.userId)} />}
       <div className="feature-grid three"><article className="dashboard-panel"><span className="feature-emoji">🎤</span><h2>Daily Question</h2><p>Practice one interview question every day and learn the follow-up.</p><button onClick={() => setQuestionRevealed(!questionRevealed)}>{questionRevealed ? 'Hide answer' : 'Show answer'}</button>{questionRevealed && <p className="answer-text">{currentQuestion.a}</p>}</article><article className="dashboard-panel"><span className="feature-emoji">🤖</span><h2>AI Mock Interview</h2><p>Answer aloud or type your response and use MentorAI to identify gaps.</p><button onClick={() => goTo('mentor')}>Practice with MentorAI →</button></article><article className="dashboard-panel"><span className="feature-emoji">📋</span><h2>Preparation Plan</h2><p>Focus on the highest-impact topics before your interview date.</p><button onClick={() => setShowCareerSetup(true)}>Adjust plan →</button></article></div>
     </section>
   )

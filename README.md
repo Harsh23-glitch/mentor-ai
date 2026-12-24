@@ -4,6 +4,18 @@ A learning app for students who want to ask technical questions and practise pro
 
 [Explore the client](frontend/src/App.tsx) · [Backend source](backend/src) · [Frontend dependencies](frontend/package.json) · [Backend dependencies](backend/pom.xml)
 
+## Try a six-question interview session
+
+<img src="docs/interview-practice.webp" alt="Binary search question with answer choices and confidence buttons" width="300" />
+
+Run the frontend and choose **Try interview practice without signing in**. Signed-in learners can also open **Interview Prep**. This exercise runs in the browser without a backend, API key or LLM.
+
+1. Answer one question each on binary search, SQL and model evaluation. Select an answer and submit it as **Confident** or **Unsure**.
+2. Read the explanation. The remaining three questions use new examples, prioritizing confident mistakes, other misses and then uncertain correct answers. Each topic has three questions.
+3. Open the revision plan to review missed and uncertain answers by topic. Progress stays in browser storage under separate guest and learner keys. Reset clears the current practice session.
+
+The [selection rules](frontend/src/practice.ts) are deterministic. The score describes this session only. [Tests](frontend/tests/practice.test.mjs) cover all 4,096 correctness and confidence paths, saved state validation and topic selection.
+
 ## What works in the client
 
 | User action | Request | Client behaviour |
@@ -16,11 +28,12 @@ The frontend uses React, TypeScript, Vite and Axios. The Java 21 backend include
 
 ## Run the frontend locally
 
-With Node.js and npm installed, run the following from the repository root.
+With Node.js 24 and npm installed, run the following from the repository root.
 
 ```sh
 cd frontend
 npm ci
+node --test tests/*.test.mjs
 npm run dev
 ```
 
@@ -41,7 +54,7 @@ The proposed **Learning Twin** would track topic knowledge, confidence, quiz sco
 | Retrieval with FAISS or Qdrant | Ground answers in study materials such as notes and PDFs. |
 | Revision planner and interview practice | Revisit weak topics and test transfer to new questions. |
 
-These adaptive features are design goals. The request table above describes the current client integration.
+The current practice panel uses a fixed question bank and local rules. Cross-session personalization, document retrieval and generated exercises remain planned.
 
 ## Contributing
 

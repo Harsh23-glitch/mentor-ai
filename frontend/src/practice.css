@@ -1,0 +1,23 @@
+.cv-demo { width: min(100%, 660px); margin: auto; padding: 32px 14px; }
+.cv-demo > button, .login-card .cv-try { background: transparent; color: #4338ca; font-weight: 650; padding: 12px; }
+.login-card .cv-try { width: 100%; margin-top: 12px; border: 1px solid #ced1fa; border-radius: 12px; }
+.cv-drill { background: white; color: #172033; padding: clamp(18px,4vw,36px); border: 1px solid #dce2f1; border-radius: 22px; box-shadow: 0 14px 40px #1c23600d; margin: 16px 0; text-align: left; }
+.cv-drill header, .cv-drill footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: #515978; font-size: 14px; }
+.cv-drill progress { width: 100%; height: 8px; accent-color: #5046cd; margin: 14px 0 26px; }
+.cv-drill .cv-tag { color: #4938bf; font-size: 13px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+.cv-drill h2 { font-size: clamp(21px,3vw,27px); line-height: 1.3; margin: 10px 0 20px; color: #151934; }
+.cv-drill p, .cv-drill details { margin: 12px 0; line-height: 1.5; color: #434e68; }
+.cv-drill summary { cursor: pointer; }
+.cv-drill button { padding: 13px 16px; border-radius: 12px; background: #f4f5ff; color: #353491; font-weight: 600; border: 1px solid #dce1f4; }
+.cv-drill button.cv-option { display: flex; align-items: center; gap: 14px; width: 100%; background: white; margin: 9px 0; color: #243052; text-align: left; }
+.cv-drill b { color: #5143be; }
+.cv-drill .cv-option:hover, .cv-drill .cv-option[aria-pressed=true] { background: #eeedff; border-color: #5143be; }
+.cv-drill .cv-option[aria-pressed=true] { box-shadow: inset 3px 0 #5143be; }
+.cv-drill .cv-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.cv-drill .cv-row button { flex: 1; }
+.cv-drill .cv-primary { background: #4638c7; color: white; }
+.cv-drill button:disabled { opacity: .52; cursor: default; }
+.cv-drill .cv-note { margin: 14px 0; padding: 16px; background: #f3f6fe; border-radius: 12px; }
+.cv-drill footer { margin-top: 22px; font-size: 13px; }
+.cv-drill footer button { padding: 8px; background: transparent; border: 0; }
+.cv-drill :focus-visible { outline: 3px solid #14788e; outline-offset: 3px; }
