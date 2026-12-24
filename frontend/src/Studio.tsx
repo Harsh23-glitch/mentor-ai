@@ -1,16 +1,20 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BookOpen, Code2, ArrowUpRight, ArrowRight, Sparkles, FileText, Check, Layers, X, Search, BrainCircuit, LayoutGrid, ChevronRight } from 'lucide-react'
 import { readings, dsaProblems, dailyQuestions } from './library'
 import { restore, limit, questions } from './practice'
 import Practice from './PracticePanel'
 import type { Passage } from './retrieval'
 import { extract } from './notes'
+import { Catalogue, Reader, Walkthrough } from './Learn'
+import { lessons, readProgress, resume, type Lesson } from './paths'
 import './studio.css'
+import './learn.css'
 
 const tabs = ['Overview', 'Practice', 'Problems', 'Study notes'] as const
 type Tab = typeof tabs[number]
 const icons = [LayoutGrid, BrainCircuit, Code2, BookOpen]
 const library = [
+  ...lessons.map(l=>({source:l.title,text:l.intro+' '+l.walkthrough})),
   ...dailyQuestions.map(item => ({source:item.q,text:item.a+' '+item.tip})),
   ...readings.map(item => ({source:item.title,text:item.content.join(' ')})),
   ...dsaProblems.map(item => ({source:item.title,text:item.topic+' • '+item.approach})),
@@ -77,7 +81,35 @@ function Tutor() {
 }
 
 export default function Studio() {
-  const [tab,setTab]=useState<Tab>('Overview')
+  const [route,setRoute]=useState(()=>location.hash)
+  const lesson=lessons.find(l=>route==='#learn/'+l.id)
+  const tab=tabs.find(t=>route==='#'+t.toLowerCase().replace(' ','-'))??'Overview'
+  const [done,setDone]=useState(()=>readProgress(saved('cv:lessons')))
+  const [last,setLast]=useState(()=>saved('cv:last'))
+  const [unsaved,setUnsaved]=useState(false)
+  const upcoming=resume(done,last)
+  const today=new Date()
+  const day=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000
+  const daily=dsaProblems[day%dsaProblems.length]
+  useEffect(()=>{
+    const sync=()=>{setRoute(location.hash);window.scrollTo(0,0)}
+    window.addEventListener('hashchange',sync)
+    return ()=>window.removeEventListener('hashchange',sync)
+  },[])
+  useEffect(()=>{
+    document.title=(lesson?.title??(tab==='Overview'?'Learn to code':tab))+' | Mentor AI'
+    if(lesson){
+      setLast(lesson.id)
+      try {localStorage.setItem('cv:last',lesson.id)} catch {setUnsaved(true)}
+    }
+  },[lesson,tab])
+  function learn(l:Lesson){location.hash='learn/'+l.id}
+  function pass(){
+    if(!lesson||done.includes(lesson.id))return
+    const updated=[...done,lesson.id]
+    setDone(updated)
+    try {localStorage.setItem('cv:lessons',JSON.stringify(updated))} catch {setUnsaved(true)}
+  }
   const [solved,setSolved]=useState(loadSolved)
   const [filter,setFilter]=useState('')
   const [level,setLevel]=useState('All')
@@ -87,7 +119,7 @@ export default function Studio() {
   const selected=readings[active]
   const filtered=dsaProblems.filter(p=>(level==='All'||p.difficulty===level)&&
     (p.title+' '+p.topic).toLowerCase().includes(filter.toLowerCase().trim()))
-  function open(t:Tab){setTab(t);window.scrollTo(0,0)}
+  function open(t:Tab){location.hash=t.toLowerCase().replace(' ','-');window.scrollTo(0,0)}
   function toggle(id:number){
     const updated=solved.includes(id)?solved.filter(x=>x!==id):[...solved,id]
     setSolved(updated)
@@ -100,28 +132,23 @@ export default function Studio() {
       <span className="mark">CodeVeda</span>
     </div></div>
     <main className="wrap">
-      <div hidden={tab!=='Overview'}>
+      {unsaved&&<p role="alert">Lesson progress is available for this tab only.</p>}
+      {lesson&&<Reader key={lesson.id} lesson={lesson} done={done} pass={pass} learn={learn} back={()=>open('Overview')}/>}
+      <div hidden={tab!=='Overview'||!!lesson}>
         <section className="hero">
-          <div><small>INTERVIEW PREP &nbsp; / &nbsp; 6 QUESTIONS</small>
-          <h1>Practise what<br/>needs work.</h1>
-          <p>Check your binary search, SQL and ML knowledge. Your answers shape the next question.</p>
-          <button className="start" onClick={()=>open('Practice')}>{attempts.length===limit?'View revision plan':attempts.length?'Resume practice':'Start practice'} <ArrowRight size={19}/></button>
+          <div><small>LEARNING PATHS &nbsp; / &nbsp; {done.length} OF {lessons.length} PASSED</small>
+          <h1>Learn by tracing<br/>real examples.</h1>
+          <p>Follow a worked example, predict the result and check your reasoning.</p>
+          <button className="start" onClick={()=>learn(upcoming)}>{done.length===lessons.length?'Review lessons':last?'Continue':'Start'} · {upcoming.title} <ArrowRight size={18}/></button>
           </div>
-          <svg aria-hidden="true" viewBox="0 0 350 260" className="art">
-            <ellipse cx="179" cy="224" rx="129" ry="18" fill="#151039" opacity=".35"/>
-            {[['#6954de','#9684ff'],['#0d997e','#5fe2ba'],['#ff9560','#ffcf88']].map(([dark,light],i)=>
-              <g key={dark} transform={'translate('+(i===1?-10:0)+' '+(104-i*43)+')'}>
-                <path d="M66 74L182 19 292 68V98L175 151 66 104Z" fill={dark}/>
-                <path d="M175 124L287 73V94L175 145Z" fill="#fff6e4"/>
-                <path d="M66 74L182 19 292 68 175 123Z" fill={light}/>
-                <path d="M83 92L126 111" stroke="white" strokeWidth="4" strokeLinecap="round"/>
-              </g>)}
-            <path d="M143 85l-14-7 33-13m45 29 32-14-17-7m-62 25 38-37" fill="none" stroke="#3f2b54" strokeWidth="6" strokeLinecap="round"/>
-            <path fill="#89ffe0" d="M63 10q1 32 29 33-28 1-29 32-2-31-29-32 27-1 29-33M299 132q1 24 22 25-21 1-22 25-1-24-22-25 21-1 22-25"/>
-            <circle cx="270" cy="34" r="7" fill="#ffd37f"/>
-          </svg>
+          <Walkthrough/>
         </section>
-        <div className="cols"><Tutor/><article className="box track"><h2>Your progress</h2>
+        <Catalogue done={done} learn={learn}/>
+        <article className="box today"><div><small>DAILY CHALLENGE · {daily.difficulty.toUpperCase()}</small>
+        <h3>{daily.title} {solved.includes(daily.id)?'✓':''}</h3></div>
+        <button className="start" onClick={()=>{setFilter(daily.title);setLevel('All');open('Problems')}}>Try problem <ArrowRight size={16}/></button></article>
+        <div className="cols"><Tutor/><article className="box track"><h2>Interview prep</h2>
+          <button className="start" onClick={()=>open('Practice')}>{attempts.length===limit?'View revision plan':attempts.length?'Resume practice':'Start practice'}</button>
           {([['Practice',attempts.length,limit],['Problems',solved.length,dsaProblems.length]] as const).map(([name,n,total])=>
             <button key={name} onClick={()=>open(name)}><span className="spread">{name}<strong>{n} / {total} <ChevronRight size={16}/></strong></span><progress aria-label={name} value={n} max={total}/></button>)}
           <small>Saved in this browser on this device.</small>
@@ -130,6 +157,7 @@ export default function Studio() {
       {tab==='Practice'&&<div className="narrow"><h1>Adaptive practice</h1><Practice owner="guest"/></div>}
       {tab==='Problems'&&<><h1>Problem set</h1><p>{solved.length} of {dsaProblems.length} solved · Reveal a hint when you get stuck.</p>
         <div className="filters"><Search/><input aria-label="Search problems" placeholder="Search by problem or topic" value={filter} onChange={e=>setFilter(e.target.value)}/>
+        {(filter||level!=='All')&&<button onClick={()=>{setFilter('');setLevel('All')}}>Clear</button>}
         <select aria-label="Difficulty" value={level} onChange={e=>setLevel(e.target.value)}>{['All','Easy','Medium','Hard'].map(l=><option key={l}>{l}</option>)}</select></div>
         {warning && <p role="alert">Changes could not be saved in this browser.</p>}
         {!filtered.length && <p>No problems match those filters.</p>}

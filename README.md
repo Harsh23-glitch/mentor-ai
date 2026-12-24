@@ -1,8 +1,19 @@
 # Mentor AI · CodeVeda
 
-A browser-based interview study app for software and applied ML candidates. Try the practice session, work through 30 coding problems, or search six study guides and your own PDF. No account or remote model key is required.
+A browser-based interview study app for software and applied ML candidates. Follow four learning paths with 12 worked examples and self-checks, take an adaptive quiz, or work through 30 coding problems. Search the study library and your own PDF. No account or remote model key is required.
 
 [Open the live demo on Render](https://mentor-ai-codeveda-hmp.onrender.com) · No sign-in required
+
+## Start a learning path
+
+| Path | First lesson | Then explore |
+| --- | --- | --- |
+| Data structures and algorithms | [Trace binary search](https://mentor-ai-codeveda-hmp.onrender.com/#learn/binary-search) | Hash maps and stacks |
+| Java | [Compare strings](https://mentor-ai-codeveda-hmp.onrender.com/#learn/java-equality) | Collections and snapshots |
+| SQL | [Filter rows](https://mentor-ai-codeveda-hmp.onrender.com/#learn/sql-filter) | Aggregates and outer joins |
+| Machine learning | [Avoid data leakage](https://mentor-ai-codeveda-hmp.onrender.com/#learn/ml-split) | Precision, recall and coverage |
+
+Try finding 24 in the visualizer to see the search interval become empty. Pass a check to record a lesson locally. A shared link opens the lesson without sharing progress. The daily challenge rotates through the problem set using the device’s local date.
 
 ## How to try it
 
