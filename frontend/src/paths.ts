@@ -1,4 +1,7 @@
+import {courses, units} from './courses.ts'
+
 export const tracks = {
+  ...courses,
   dsa: {name:'Data structures & algorithms', short:'DSA', goal:'Find patterns in arrays and stacks.'},
   java: {name:'Java foundations',short:'Java',goal:'Write predictable Java with collections.'},
   sql: {name:'SQL for developers',short:'SQL',goal:'Turn rows into a useful report.'},
@@ -10,6 +13,7 @@ export type Lesson = {
   walkthrough:string; ask:string; options:string[]; answer:number; why:string
 }
 export const lessons: Lesson[] = [
+  ...units,
   {
     id:'binary-search',track:'dsa',title:'Binary search',
     intro:'Look for a value in a sorted array by checking the middle. If it is smaller than your target, every element to its left is too small as well. The remaining interval roughly halves each time.',

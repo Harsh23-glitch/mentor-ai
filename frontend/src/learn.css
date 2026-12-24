@@ -45,3 +45,9 @@
 .studio .reader .study .walk button{width:auto;padding:9px 14px}
 .studio .reader .study .quick button{justify-content:flex-start}
 .studio .reader .study .quick button:disabled:not([aria-pressed=true]){opacity:.8}
+
+.studio .path.web{--accent:#934113;--tone:#ffebde}
+.studio .path.api{--accent:#126350;--tone:#d8f9ee}
+.studio .path.genai{--accent:#8c3073;--tone:#ffeaf9}
+.studio .solution{margin:14px 0;padding:10px 14px;background:#f4f5fc;border-radius:12px}
+.studio .solution summary{font-weight:700;font-size:15px}

@@ -1,8 +1,19 @@
 # Mentor AI · CodeVeda
 
-A browser-based interview study app for software and applied ML candidates. Follow four learning paths with 12 worked examples and self-checks, take an adaptive quiz, or work through 30 coding problems. Search the study library and your own PDF. No account or remote model key is required.
+A browser-based interview study app for software and applied ML candidates. Explore four project courses and four shorter learning paths with 28 self-checks, take an adaptive quiz, or work through 30 coding problems. Search the study library and your own PDF. No account or remote model key is required.
 
 [Open the live demo on Render](https://mentor-ai-codeveda-hmp.onrender.com) · No sign-in required
+
+## Project courses
+
+Each course has three worked lessons and one self-guided project. Run the project locally and compare it with the reference solution. The site records quiz progress, not code submissions.
+
+| Course | Prerequisite | Project |
+| --- | --- | --- |
+| [Python essentials](https://mentor-ai-codeveda-hmp.onrender.com/#learn/python-values) | Python 3 | Score tracker |
+| [JavaScript for the web](https://mentor-ai-codeveda-hmp.onrender.com/#learn/js-data) | Web browser | Lesson finder |
+| [APIs with FastAPI](https://mentor-ai-codeveda-hmp.onrender.com/#learn/api-first) | Python basics | Tested course directory |
+| [Generative AI and RAG](https://mentor-ai-codeveda-hmp.onrender.com/#learn/rag-chunks) | Python basics | Cited retrieval and prompt builder |
 
 ## Start a learning path
 

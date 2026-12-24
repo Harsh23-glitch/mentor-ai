@@ -3,7 +3,14 @@ import assert from 'node:assert/strict'
 import {lessons, tracks, readProgress, resume, values, trace} from '../src/paths.ts'
 test('lesson ids and choices are unique, with a valid key',()=>{
   assert.equal(new Set(lessons.map(l=>l.id)).size,lessons.length)
-  for (const k of Object.keys(tracks)) assert.equal(lessons.filter(l=>l.track===k).length,3)
+  for (const k of Object.keys(tracks)) {
+    const group=lessons.filter(l=>l.track===k)
+    assert.ok(group.length>=3)
+    if (['python','web','api','genai'].includes(k)) {
+      assert.equal(group.length,4)
+      assert.match(group.at(-1).title,/^Project ·/)
+    }
+  }
   for (const l of lessons) {
     assert.match(l.id,/^[a-z0-9-]+$/)
     assert.equal(new Set(l.options).size,3)

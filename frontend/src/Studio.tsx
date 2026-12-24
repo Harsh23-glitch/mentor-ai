@@ -136,7 +136,7 @@ export default function Studio() {
       {lesson&&<Reader key={lesson.id} lesson={lesson} done={done} pass={pass} learn={learn} back={()=>open('Overview')}/>}
       <div hidden={tab!=='Overview'||!!lesson}>
         <section className="hero">
-          <div><small>LEARNING PATHS &nbsp; / &nbsp; {done.length} OF {lessons.length} PASSED</small>
+          <div><small>COURSES &amp; PATHS &nbsp; / &nbsp; {done.length} OF {lessons.length} PASSED</small>
           <h1>Learn by tracing<br/>real examples.</h1>
           <p>Follow a worked example, predict the result and check your reasoning.</p>
           <button className="start" onClick={()=>learn(upcoming)}>{done.length===lessons.length?'Review lessons':last?'Continue':'Start'} · {upcoming.title} <ArrowRight size={18}/></button>

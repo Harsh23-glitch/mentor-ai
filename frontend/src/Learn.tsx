@@ -1,17 +1,17 @@
 import {useState} from 'react'
-import {ArrowLeft, ArrowRight, Check, ChevronRight, Code2, Database, Coffee, BrainCircuit, Search, RotateCcw, Link2} from 'lucide-react'
+import {ArrowLeft, ArrowRight, Check, ChevronRight, Code2, Database, Coffee, BrainCircuit, Search, RotateCcw, Link2, Terminal, Globe, Server, Sparkles} from 'lucide-react'
 import {lessons, tracks, values, trace, type Lesson, type Track} from './paths'
 
-const symbols={dsa:Code2,java:Coffee,sql:Database,ml:BrainCircuit}
+const symbols={python:Terminal,web:Globe,api:Server,genai:Sparkles,dsa:Code2,java:Coffee,sql:Database,ml:BrainCircuit}
 export function Catalogue({done,learn}:{done:string[];learn:(lesson:Lesson)=>void}){
   const [query,setQuery]=useState('')
   const needle=query.trim().toLowerCase()
-  const matches=lessons.filter(l=>[l.title,l.track,tracks[l.track].name,l.language,l.intro,l.code].join(' ').toLowerCase().includes(needle))
-  return <section className="catalog" aria-label="Learning paths">
-    <div className="spread"><h2>Learning paths</h2>
-      <label className="lookup"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} type="search" aria-label="Search lessons" placeholder="Search lessons or skills"/></label>
+  const matches=lessons.filter(l=>[l.title,l.track,tracks[l.track].short,tracks[l.track].name,l.language,l.intro,l.code].join(' ').toLowerCase().includes(needle))
+  return <section className="catalog" aria-label="Courses and learning paths">
+    <div className="spread"><h2>Courses &amp; learning paths</h2>
+      <label className="lookup"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} type="search" aria-label="Search lessons" placeholder="Search courses or lessons"/></label>
     </div>
-    {matches.length===0 && <p role="status">No lesson found. Try Java, SQL, DSA or machine learning.</p>}
+    {matches.length===0 && <p role="status">No lesson found. Try Python, JavaScript, SQL or RAG.</p>}
     <div className="shelf">{(Object.keys(tracks) as Track[]).map(k=>{
       const list=matches.filter(l=>l.track===k)
       if(!list.length)return null
@@ -66,8 +66,15 @@ export function Reader({lesson,done,pass,learn,back}:{lesson:Lesson;done:string[
       <small>Lesson {idx+1} of {list.length} · {lesson.language}{passed?' · Passed':''}</small>
       <h1>{lesson.title}</h1><p>{lesson.intro}</p>
       {lesson.id==='binary-search'&&<Walkthrough/>}
-      <pre tabIndex={0}><code>{lesson.code}</code></pre>
-      <h2>Walk through it</h2><p>{lesson.walkthrough}</p>
+      {lesson.title.startsWith('Project ·') ? <>
+        <p><strong>Self-guided project</strong> · Run your code locally. The quiz checks understanding, not your implementation.</p>
+        <details className="solution"><summary>Show reference solution and checks</summary>
+          <pre tabIndex={0}><code>{lesson.code}</code></pre><p>{lesson.walkthrough}</p>
+        </details>
+      </> : <>
+        <pre tabIndex={0}><code>{lesson.code}</code></pre>
+        <h2>Walk through it</h2><p>{lesson.walkthrough}</p>
+      </>}
       <div className="quick"><small>CHECK YOUR UNDERSTANDING</small><h3>{lesson.ask}</h3>
         {lesson.options.map((v,i)=><button key={v} aria-pressed={pick===i} disabled={pick===lesson.answer} onClick={()=>{setPick(i);if(i===lesson.answer)pass()}}>{v}</button>)}
         <div role="status">{pick!==null&&<p>{pick===lesson.answer?'Correct. '+lesson.why:'Try again. Look at the example above and trace each step.'}</p>}</div>
